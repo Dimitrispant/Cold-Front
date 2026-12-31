@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cold Front</title>
+<meta name="description" content="A Cold War strategy game drawn as a weather chart, played against the language models on your own Raspberry Pi.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1 id="logo"><svg viewBox="0 0 190 46" role="img" aria-label="Cold Front"><text x="1" y="29">Cold Front</text><path d="M2 36h186" stroke="#101820" stroke-width="2"/><path d="M6 36h16l-8 9zM34 36h16l-8 9zM62 36h16l-8 9z" fill="#0b46c9"/><path d="M106 36a8 8 0 0 0 16 0zM134 36a8 8 0 0 0 16 0zM162 36a8 8 0 0 0 16 0z" fill="#d8261c"/></svg></h1><p id="when"></p><button id="menu" class="link">Menu</button></header>
+<main>
+ <section id="chart" aria-label="Weather chart of the northern hemisphere"><svg id="map" role="group"></svg><div id="dial"></div><div id="score"></div><button id="zoom" class="chip">Zoom to Europe</button></section>
+ <section id="panel" aria-live="polite"></section>
+</main>
+<nav id="bar"></nav>
+<div id="shade" hidden></div><section id="sheet" role="dialog" aria-modal="true" hidden></section>
+<script src="map.js"></script><script src="engine.js"></script><script src="content.js"></script><script src="chart.js"></script><script src="app.js"></script>
+</body>
+</html>
