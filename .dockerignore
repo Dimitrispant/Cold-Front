@@ -1,0 +1,5 @@
+.env
+.env.example
+*.md
+tools
+.git

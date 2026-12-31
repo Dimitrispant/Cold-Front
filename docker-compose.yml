@@ -1,0 +1,33 @@
+# Cold Front for the Raspberry Pi AI server.
+# Works as it is. To change something, copy .env.example to .env and edit that file.
+services:
+  coldfront:
+    build: .
+    image: cold-front:local
+    container_name: cold-front
+    restart: unless-stopped
+    ports:
+      - "${COLDFRONT_PORT:-8092}:8092"
+    # The model servers run on the Pi itself, outside Docker.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      HAT_URL: "${HAT_URL:-http://host.docker.internal:8000}"
+      CPU_URL: "${CPU_URL:-http://host.docker.internal:11434}"
+      # The first model in each list that is installed gets used.
+      HAT_MODELS: "${HAT_MODELS:-qwen2.5-instruct:1.5b,qwen2.5:1.5b,qwen2:1.5b,llama3.2:3b}"
+      CPU_MODELS: "${CPU_MODELS:-gemma3:4b,gemma3:1b}"
+      # Which one gives the quick answers (rival's plan, allies, headlines),
+      # and which one talks (hotline, forecaster, history book): hat or cpu.
+      QUICK_ON: "${QUICK_ON:-hat}"
+      TALK_ON: "${TALK_ON:-cpu}"
+    volumes:
+      - coldfront-data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+
+volumes:
+  coldfront-data:

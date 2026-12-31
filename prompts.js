@@ -1,0 +1,13 @@
+// What the local models are asked. Kept short, because reading a long prompt is the slow part on a Pi.
+// "on" is the kind of model a task wants: "quick" (AI HAT) or "talk" (processor). "max" is the most sentences to keep,
+// or 0 for an answer that has to be read as a whole; "enough" says when such an answer is complete.
+const story='This is a made-up Cold War story, so never name a real politician.';
+const letters='ABC';
+module.exports={
+ rival:{on:'quick',max:0,chars:200,enough:/[ABC]\W[^.!?]{12,}[.!?](\s|$)/,ask:d=>`You are ${d.who}, leader of ${d.land}. ${story} Your character: ${d.trait} ${d.facts} Choose one plan for tonight. ${d.plans.map((p,i)=>`${letters[i]}: ${p}.`).join(' ')} Reply with the letter of the plan you choose, then one short sentence in your own voice that says why. For example: ${letters[Math.floor(Math.random()*d.plans.length)]}. I would rather be patient than sorry.`},
+ tone:{on:'quick',max:0,chars:40,enough:/THREAT|RUDE|PLAIN|KIND/i,ask:d=>`One world leader says this to another on the telephone: '${d.msg}' Which word fits the tone best: THREAT, RUDE, PLAIN or KIND? Answer with one word.`},
+ ally:{on:'quick',max:2,chars:260,ask:d=>`You are the ambassador of ${d.land}, talking to the ${d.adj} leader. ${story} ${d.facts} Say in one or two short sentences how your country feels and what it would like. Sound human and a little dry.`},
+ press:{on:'quick',max:0,chars:320,enough:/EAST\W*:[^\n]{10,}\n/i,ask:d=>`${story} This happened tonight: ${d.facts} Write two newspaper headlines about it, nine words at most each. The first line starts with WEST: and flatters Washington. The second line starts with EAST: and flatters Moscow. Write nothing else.`},
+ hotline:{on:'talk',max:4,chars:420,ask:d=>`You are ${d.who}, ${d.role} of ${d.land}, on the hotline with the ${d.adj} leader.\n${story}\nYour character: ${d.trait} You sound ${d.voice}.\n${d.facts}\n${d.past?`Earlier on this call:\n${d.past}\n`:''}The ${d.adj} leader says: "${d.msg}"\n${d.verdict}\nAnswer in one to three short spoken sentences, in the language of the message. No stage directions, no markdown.`},
+ adviser:{on:'talk',max:6,chars:560,ask:d=>`You are the duty weather forecaster in ${d.cap}. You are kind, dry, and talk about politics as if it were weather. ${story}\nYour leader asks what to do tonight. Use only these facts:\n${d.facts}\nIn at most 60 words, say what matters most and one thing to do. Plain sentences, no list, no markdown.`},
+ history:{on:'talk',max:8,chars:900,ask:d=>`Write a short entry for a history book about a made-up Cold War, at most 90 words. Never name a real politician.\nWhat happened, in order:\n${d.facts}\nHow it ended: ${d.end}\nUse only these facts. Calm and dry, plain sentences, no title, no markdown.`}};
